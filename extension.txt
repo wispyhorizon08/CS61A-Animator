@@ -1,0 +1,7 @@
+L-systems, styled strokes, and Bézier curves.
+
+expand(axiom, rules, iterations) rewrites a string. Each rule is a two-string list, [from, to], and the longest match wins. TurtlePath(commands, step, turn, x, y) reads the result: F draws a step forward, f moves without drawing, + and - turn by the given number of degrees, and brackets save and restore the pen so plants can branch. Heading 0 faces up. The renderer then scales the path uniformly so it fills about 80% of the canvas and centers it.
+
+StyledLine(start, end, color, width, dash) draws a line whose color comes from rgb or hsl, with a dash pattern such as [12, 8]. GradientPolygon fills a polygon from one color to another. lerp_color mixes two colors; its third argument is 0 through 100.
+
+QuadraticBezier(p0, p1, p2) and CubicBezier(p0, p1, p2, p3) are shapes. subdivide_quadratic and subdivide_cubic return the points along those curves when a drawing wants to build on them itself.
